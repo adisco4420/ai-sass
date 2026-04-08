@@ -9,11 +9,6 @@ async def get_idea_stream(creds: HTTPAuthorizationCredentials):
     Requires a premium subscription plan.
     """
     try:
-        user_id = creds.decoded["sub"]  # User ID from JWT
-        subscription_plan = creds.decoded.get("pla", "u:free_user")
-
-        print(f"User ID: {user_id}, Subscription Plan: {subscription_plan}")
-
         validate_premium_plan(creds)
 
         prompt = [{"role": "user", "content": "Reply with a new business idea for AI Agents, formatted with headings, sub-headings and bullet points"}]

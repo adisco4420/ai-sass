@@ -17,7 +17,12 @@ def validate_premium_plan(creds: HTTPAuthorizationCredentials):
     """
     Checks if the user has a premium subscription and raises an error if not.
     """
+    user_id = creds.decoded["sub"]  # User ID from JWT
+    
     subscription_plan = creds.decoded.get("pla", "u:free_user")
+    
+    print(f"User ID: {user_id}, Subscription Plan: {subscription_plan}")
+    
     if subscription_plan == "u:free_user":
         raise HTTPException(status_code=403, detail="Upgrade to premium to access this feature.")
 

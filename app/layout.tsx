@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Healthcare Consultation Assistant',
-  description: 'AI-powered medical consultation summaries',
+  title: 'AI-SASS - AI-Powered SaaS for Business Idea Generation and Consultation Summaries',
+  description: 'AI-Powered SaaS for Business Idea Generation and Consultation Summaries',
 }
 
 export default function RootLayout({
@@ -33,6 +33,7 @@ export default function RootLayout({
             <nav className="mr-auto flex gap-6 ml-4">
               <Link href="/" className="text-sm font-medium hover:text-blue-600 transition-colors">AI-SASS</Link>
               <Link href="/idea" className="text-sm font-medium hover:text-blue-600 transition-colors">Idea Generation</Link>
+              <Link href="/consultation" className="text-sm font-medium hover:text-blue-600 transition-colors">Consultation</Link>
             </nav>
             <Show when="signed-out">
               <SignInButton />

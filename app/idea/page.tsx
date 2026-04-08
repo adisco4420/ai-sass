@@ -71,13 +71,12 @@ function IdeaGenerator() {
     );
 }
 
-export default function Product() {
+export default function Page() {
     return (
         <main className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800">
             {/* Subscription Protection */}
             <Show
-                // when={{ plan: 'premium_subscription',  }}
-                when={(has) => has({ plan: 'premium_subscription' }) || has({ plan: 'free_user' })}
+                when={(has) => has({ plan: 'premium_subscription' }) || has({ plan: 'basic_subscription' })}
                 fallback={
                     <div className="container mx-auto px-4 py-12">
                         <header className="text-center mb-12">
