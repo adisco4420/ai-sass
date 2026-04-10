@@ -1,11 +1,23 @@
-from fastapi import FastAPI, Depends
-
+from fastapi import FastAPI, Depends, Request
 from api.consultation import Visit, consultation_summary # type: ignore
 from .idea import get_idea_stream
+from fastapi.middleware.cors import CORSMiddleware
 from .shared import clerk_guard, HTTPAuthorizationCredentials
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+from pathlib import Path
 
 # Initialize the FastAPI application
 app = FastAPI()
+
+# Add CORS middleware (allows frontend to call backend)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/api/idea")
 async def idea_route(creds: HTTPAuthorizationCredentials = Depends(clerk_guard)):
@@ -26,3 +38,7 @@ async def consultation_route(
     """
     return await consultation_summary(visit, creds)
 
+@app.get("/health")
+def health_check():
+    """Health check endpoint for AWS App Runner"""
+    return {"status": "healthy"}

@@ -1,6 +1,6 @@
 fastapi
 uvicorn
-openai
-dotenv
-fastapi-clerk-auth
 pydantic
+openai
+fastapi-clerk-auth
+python-dotenv
